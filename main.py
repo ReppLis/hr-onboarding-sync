@@ -6,7 +6,7 @@ from openpyxl import load_workbook
 import shutil
 import os
 from dotenv import load_dotenv
-from cell_green import cell_color
+from cell_color import cell_color
 
 
 def update_sheet(set_update_sheets, del_name, green_cell, red_cell, source='outside'):
