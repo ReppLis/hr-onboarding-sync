@@ -41,14 +41,15 @@ def style_data_sort(sheet, source = 'outside'):
 
 
 
-def coloring_cell(wb, sheet, cell_green):
+def coloring_cell(wb, sheet, cell_green, red_cell):
     for row in range(2, wb[sheet].max_row + 1):
-        if wb[sheet].cell(row,1).value in cell_green[sheet].keys():
+        if wb[sheet].cell(row,1).value in cell_green[sheet].keys() or wb[sheet].cell(row,1).value in red_cell[sheet].keys():
             name_cell = wb[sheet].cell(row,1)
-
             for col in range(1, wb[sheet].max_column + 1):
                 if wb[sheet].cell(row,col).value in cell_green[sheet][name_cell.value]:
                     wb[sheet].cell(row, col).fill = PatternFill("solid", fgColor="C6E0B4")
+                if wb[sheet].cell(row,col).value in red_cell[sheet][name_cell.value]:
+                    wb[sheet].cell(row, col).fill = PatternFill("solid", fgColor="FF0000")
 
     wb.save(os.getenv('PATH_SAVE'))
 

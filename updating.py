@@ -8,7 +8,7 @@ def append_row(sheet, name, date_employ):
     print(f"Добавлен {name} - {date_employ.strftime('%d.%m.%Y')} в лист {sheet.title}")
 
 
-def updating(df, wb, cell_green, status='outside'):
+def updating(df, wb, cell_green, red_cell, status='outside'):
     res = new_data(df, status)
     set_update_sheets = set()
     del_name = defaultdict(set)
@@ -24,7 +24,7 @@ def updating(df, wb, cell_green, status='outside'):
         if name not in row_employers.keys():
             append_row(sheet, name, date_employ)
         for name_in_cell, row in row_employers.items():
-            if name_in_cell in cell_green[sheet_name]:
+            if (name_in_cell in cell_green[sheet_name]) or (name_in_cell in red_cell[sheet_name]):
                 continue
             if (name_in_cell not in expected[sheet_name]) and (name_in_cell != 'ФИО'):
                 del_name[sheet_name].add(name_in_cell)
