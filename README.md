@@ -16,4 +16,4 @@ hr-onboarding-sync
 - прошлые месяца не изменяются
 
 ### Стек
-Python, pandas, openpyxl, putest
+Python, pandas, openpyxl, pytest
