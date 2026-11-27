@@ -2,7 +2,7 @@ from openpyxl import Workbook
 import datetime as dt
 from cell_color import cell_color
 from openpyxl.styles import PatternFill, Color
-from const import THIS_MONTH, CALENDAR_MONTH, CALENDAR_MONTH_REV
+from const import THIS_MONTH, CALENDAR_MONTH
 
 def test_cell_color():
     wb = Workbook()
