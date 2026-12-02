@@ -6,14 +6,16 @@ from openpyxl.styles import PatternFill
 
 def sheet_format(sheet, source = 'outside'):
     sheet.column_dimensions["A"].width = 20
+    sheet.column_dimensions["B"].width = 15
     sheet['A1'].alignment = Alignment(vertical='top')
+    sheet['B1'].alignment = Alignment(vertical='top', wrap_text=True)
     if source == 'outside':
-        for col in ["B", "C", "D", "E"]:
-            sheet.column_dimensions[col].width = 33
+        for col in ["C", "D", "E", "F"]:
+            sheet.column_dimensions[col].width = 32
             sheet[col+'1'].alignment = Alignment(wrap_text=True, vertical='top')
 
     elif source == 'inside':
-        for col in ["B", "C"]:
+        for col in ["C", "D"]:
             sheet.column_dimensions[col].width = 33
             sheet[col + '1'].alignment = Alignment(wrap_text=True, vertical='top')
     sheet.row_dimensions[1].height = 207
@@ -27,13 +29,13 @@ def style_data_sort(sheet, source = 'outside'):
     sheet_format(sheet, source)
     for row in range(1, sheet.max_row + 1):
         if source == 'outside':
-            for col in ['A', 'B', 'C', 'D', 'E']:
+            for col in ['A', 'B', 'C', 'D', 'E', 'F']:
                 if sheet[col + str(row)].value is None:
                     break
                 format_date(sheet[col + str(row)])
                 sheet[col + str(row)].border = BORDER
         elif source == 'inside':
-            for col in ['A', 'B', 'C']:
+            for col in ['A', 'B', 'C', 'D']:
                 if sheet[col + str(row)].value is None:
                     break
                 format_date(sheet[col + str(row)])

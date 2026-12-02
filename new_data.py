@@ -12,7 +12,7 @@ def new_data(df, status = 'outside'):
         raise ValueError('Неверный статус')
     res = res[(res['Дата закрытия'] >= THIS_MONTH)]
     res = res.sort_values(by='Дата закрытия')
-    res = res.loc[:, ['ФИ кандидата', 'Дата закрытия']]
+    res = res.loc[:, ['ФИ кандидата', 'Вакансия', 'Дата закрытия']]
     date_str = res['Дата закрытия'].dt.strftime('%d.%m.%Y')
     res['ФИ кандидата'] = res['ФИ кандидата'].fillna('Пусто - ' + date_str)
     return res

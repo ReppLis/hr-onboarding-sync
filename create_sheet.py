@@ -20,11 +20,13 @@ def check_sheet(sheet_name, wb, status='outside'):
         sheet = wb.create_sheet(title=sheet_name)
         sheet.cell(1, 1).value = ('ФИО')
         if status == 'outside':
-            sheet.cell(1, 2).value = (HEADER_1_OUTSIDE)
-            sheet.cell(1, 3).value = (HEADER_2_OUTSIDE)
-            sheet.cell(1, 4).value = (HEADER_3_OUTSIDE)
-            sheet.cell(1, 5).value = (HEADER_4_OUTSIDE)
+            sheet.cell(1, 2).value = ('Должность')
+            sheet.cell(1, 3).value = (HEADER_1_OUTSIDE)
+            sheet.cell(1, 4).value = (HEADER_2_OUTSIDE)
+            sheet.cell(1, 5).value = (HEADER_3_OUTSIDE)
+            sheet.cell(1, 6).value = (HEADER_4_OUTSIDE)
         elif status == 'inside':
-            sheet.cell(1, 2).value = (HEADER_1_INSIDE)
-            sheet.cell(1, 3).value = (HEADER_2_INSIDE)
+            sheet.cell(1, 2).value = ('Должность')
+            sheet.cell(1, 3).value = (HEADER_1_INSIDE)
+            sheet.cell(1, 4).value = (HEADER_2_INSIDE)
     return sheet

@@ -14,7 +14,7 @@ def cell_color(wb):
             print(f"Пропускаю лист для окрашивания(инфо лист/некорретная дата): {sheet!r}")
             continue
         if name_sheet >= THIS_MONTH:
-            for row in wb[sheet].iter_rows(min_row = 2, min_col = 2):
+            for row in wb[sheet].iter_rows(min_row = 2, min_col = 3):
                 for cell in row:
                     if cell.fill.fill_type is not None:
                         if ((cell.fill.fgColor.type == 'theme' and cell.fill.fgColor.theme == 9 and round(cell.fill.fgColor.tint, 1) == 0.6) or
