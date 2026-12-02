@@ -34,7 +34,7 @@ def add_dates_inplace(df_sort, source = 'outside'):
     if source == 'outside':
         df_sort[HEADER_2_OUTSIDE] = add_days(df_sort[HEADER_1_OUTSIDE], 7)
         df_sort[HEADER_3_OUTSIDE] = add_days(df_sort[HEADER_1_OUTSIDE], 14)
-        df_sort[HEADER_4_OUTSIDE] = add_days(df_sort[HEADER_1_OUTSIDE], 86)
+        df_sort[HEADER_4_OUTSIDE] = add_days(df_sort[HEADER_1_OUTSIDE], 76)
     elif source == 'inside':
         df_sort[HEADER_2_INSIDE] = add_days(df_sort[HEADER_1_INSIDE], 7)
 
